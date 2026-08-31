@@ -1,5 +1,7 @@
 # BankFlow Frontend
 
+[![CI](https://github.com/mfjaconis/bankflow-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/mfjaconis/bankflow-frontend/actions/workflows/ci.yml)
+
 Frontend Angular do **BankFlow** — plataforma bancária integrada ao API Gateway do backend em [`bankflow`](../bankflow).
 
 ## Stack
@@ -48,7 +50,15 @@ O `ng serve` usa `proxy.conf.json` para redirecionar `/api` → `http://localhos
 |---------|-----------|
 | `npm start` | Servidor de desenvolvimento (`ng serve`) |
 | `npm run build` | Build de produção |
-| `npm test` | Testes unitários (Karma) |
+| `npm test` | Testes unitários (Karma, modo watch) |
+| `npm run test:ci` | Testes unitários headless (usado no CI) |
+
+## CI
+
+GitHub Actions em [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+
+- Dispara em `push` e `pull_request` na branch `main`
+- `npm ci` → `npm run build` → `npm run test:ci` (Chrome headless)
 
 ## Funcionalidades
 
