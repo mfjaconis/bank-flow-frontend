@@ -1,8 +1,10 @@
 # BankFlow Frontend
 
-[![CI](https://github.com/mfjaconis/bankflow-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/mfjaconis/bankflow-frontend/actions/workflows/ci.yml)
+[![CI](https://github.com/mfjaconis/bank-flow-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/mfjaconis/bank-flow-frontend/actions/workflows/ci.yml)
 
-Frontend Angular do **BankFlow** — plataforma bancária integrada ao API Gateway do backend em [`bankflow`](../bankflow).
+Frontend Angular do **BankFlow** — plataforma bancária integrada ao API Gateway do backend em [BankFlow backend](https://github.com/mfjaconis/bank-flow).
+
+A interface permite registrar usuários, consultar contas e extratos e acompanhar transferências assíncronas. O projeto é uma demonstração de portfólio, não uma aplicação financeira real.
 
 ## Stack
 
@@ -22,7 +24,7 @@ Frontend Angular do **BankFlow** — plataforma bancária integrada ao API Gatew
 
 ### Subir o backend
 
-Na raiz do projeto backend (`c:\Projects\bankflow`):
+Na raiz do repositório [BankFlow backend](https://github.com/mfjaconis/bank-flow):
 
 ```powershell
 docker compose up -d
@@ -30,13 +32,14 @@ docker compose up -d
 
 Em seguida, inicie os serviços Java nesta ordem: `account-service` → `auth-service` → `transfer-service` → `api-gateway`.
 
-Documentação completa: [bankflow/README.md](../bankflow/README.md)
+Documentação completa: [README do backend](https://github.com/mfjaconis/bank-flow/blob/main/README.md)
 
 ## Instalação e execução
 
-```powershell
-cd c:\Projects\bankflow-frontend
-npm install
+```bash
+git clone https://github.com/mfjaconis/bank-flow-frontend.git
+cd bank-flow-frontend
+npm ci
 npm start
 ```
 
@@ -105,6 +108,10 @@ npm run build
 ```
 
 Artefatos gerados em `dist/bankflow-frontend/`. Configure `apiUrl` em `src/environments/environment.prod.ts` para apontar ao gateway em produção.
+
+## Demonstração e próximos passos
+
+Execute o backend e o frontend conforme as instruções acima para explorar login, dashboard, extrato e transferências. Screenshots reais e um vídeo de demonstração serão adicionados após a validação do ambiente.
 
 ## Recursos
 
